@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Mahi ❤️ - Happy Girlfriend Day</title>
+    <!-- Stylish Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b0114, #280731, #48093d, #1a0022);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+        }
+
+        /* Heart Shower Canvas */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Slides Container */
+        .slider-wrapper {
+            position: relative;
+            width: 90%;
+            max-width: 420px;
+            height: 550px;
+            z-index: 10;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(0.9) translateY(30px);
+            pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: all;
+        }
+
+        /* Glassmorphism Card Style */
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 105, 180, 0.4);
+            border-radius: 30px;
+            padding: 30px 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.35);
+        }
+
+        /* Haptic Screen Shake Animation for Real Vibration Effect */
+        .vibrate-shake {
+            animation: hapticShake 0.15s ease-in-out infinite;
+        }
+
+        @keyframes hapticShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-3px, 3px) rotate(-1deg); }
+            50% { transform: translate(3px, -2px) rotate(1deg); }
+            75% { transform: translate(-2px, -3px) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* Stylish Typography */
+        .romantic-font {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 20, 147, 0.6);
+            margin-bottom: 5px;
+        }
+
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff8da1;
+            margin-bottom: 10px;
+        }
+
+        .message-text {
+            font-size: 1.05rem;
+            color: #ffe4e1;
+            line-height: 1.6;
+            margin: 15px 0;
+            font-weight: 300;
+        }
+
+        /* Stylish Buttons */
+        .btn {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.6);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .btn:active {
+            transform: scale(0.92);
+        }
+
+        /* Heartbeat Checker Components */
+        .heart-tap-area {
+            font-size: 5rem;
+            cursor: pointer;
+            user-select: none;
+            filter: drop-shadow(0 0 20px #ff1493);
+            animation: pulseBeat 1.2s infinite;
+            margin: 10px 0;
+        }
+
+        @keyframes pulseBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+
+        .progress-box {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            height: 22px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 105, 180, 0.5);
+            margin: 15px 0 5px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff1493, #ff8da1, #ffffff);
+            box-shadow: 0 0 10px #ff1493;
+            transition: width 0.15s ease;
+        }
+
+        .percent-label {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff69b4;
+        }
+
+        /* Slide Indicator Dots */
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: #ff1493;
+            width: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ff1493;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Falling Heart Shower Canvas -->
+    <canvas id="canvas"></canvas>
+
+    <div class="slider-wrapper">
+
+        <!-- SLIDE 1 -->
+        <div class="slide active" id="slide1">
+            <div class="card">
+                <div>
+                    <div class="dots-container">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <div class="romantic-font">Happy Girlfriend Day</div>
+                    <div class="handwritten">My Love Mahi ❤️</div>
+                </div>
+
+                <div class="message-text">
+                    "Aapki ek muskaan meri poori duniya roshan kar deti hai... Kya tum mere is chote se surprise ke liye tayyar ho?"
+                </div>
+
+                <div>
+                    <button class="btn" onclick="nextSlide(2)">Tap to Begin ✨</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide" id="slide2">
+            <div class="card">
+                <div>
+                    <div class="dots-container">
+                        <div class="dot"></div>
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <div class="handwritten">Why You Are Special...</div>
+                </div>
+
+                <div class="message-text">
+                    "Mahi, tum sirf meri girlfriend nahi ho, tum mera sukoon ho, meri sabse achhi lifepartner ho aur meri har khushi ki wajah ho,meri life ka sabse special person ho . 💖"
+                </div>
+
+                <div style="font-size: 3rem; margin: 10px 0;">🌸✨🌹</div>
+
+                <div>
+                    <button class="btn" onclick="nextSlide(3)">Next Secret 🔒</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 (Heartbeat Checker) -->
+        <div class="slide" id="slide3">
+            <div class="card">
+                <div>
+                    <div class="dots-container">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <div class="handwritten">Mahi's Heart Beat Meter 💓</div>
+                </div>
+
+                <div>
+                    <div id="heartBtn" class="heart-tap-area">💖</div>
+                    <div class="progress-box">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <div id="percentText" class="percent-label">0%</div>
+                    <p style="font-size: 0.85rem; color: #ffb6c1; margin-top: 5px;">
+                        Dil par baar-baar Tap karo aur 100% karo! 👇
+                    </p>
+                </div>
+
+                <div>
+                    <button id="unlockBtn" class="btn" style="opacity: 0.5; pointer-events: none;" onclick="nextSlide(4)">
+                        Locked (Reach 100%)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 (Final Surprise Message) -->
+        <div class="slide" id="slide4">
+            <div class="card">
+                <div>
+                    <div class="dots-container">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot active"></div>
+                    </div>
+                    <div class="romantic-font">Forever & Always</div>
+                    <div class="handwritten">Mahi, You Are My World! ❤️</div>
+                </div>
+
+                <div class="message-text" style="font-size: 0.98rem; text-align: center;">
+                    "Jitni baar ye dil dhadakta hai, utni baar mujhe tumse aur zyada pyaar ho jata hai. zindagi ke har mod par tumhara haath mere haath mein ho. I love you today, tomorrow, and forever. ❤️💍✨". Always stay by my side! 💕✨"
+                </div>
+
+                <div>
+                    <button class="btn" onclick="nextSlide(1); resetMeter();">Replay Magic 🔄</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. SLIDE NAVIGATION & VIBRATION LOGIC ---
+        let currentSlide = 1;
+
+        function triggerVibration(duration = 70) {
+            // Hardware Vibration (Android supported)
+            if ("vibrate" in navigator) {
+                try {
+                    navigator.vibrate(duration);
+                } catch(e) {}
+            }
+
+            // Visual Haptic Vibration (Screen shake for all phones/iPhones)
+            const activeCard = document.querySelector('.slide.active .card');
+            if (activeCard) {
+                activeCard.classList.add('vibrate-shake');
+                setTimeout(() => {
+                    activeCard.classList.remove('vibrate-shake');
+                }, 150);
+            }
+        }
+
+        function nextSlide(slideNum) {
+            triggerVibration(100);
+
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            document.getElementById('slide' + slideNum).classList.add('active');
+            currentSlide = slideNum;
+        }
+
+        // --- 2. INTERACTIVE HEARTBEAT CHECKER (SLIDE 3) ---
+        let loveProgress = 0;
+        const heartBtn = document.getElementById('heartBtn');
+        const progressFill = document.getElementById('progressFill');
+        const percentText = document.getElementById('percentText');
+        const unlockBtn = document.getElementById('unlockBtn');
+
+        function handleHeartTap(e) {
+            if (loveProgress < 100) {
+                loveProgress += 10; // 10 taps to 100%
+                if (loveProgress > 100) loveProgress = 100;
+
+                // Strong Vibration & Shake on every single tap
+                triggerVibration(80);
+
+                // Update UI
+                progressFill.style.width = loveProgress + '%';
+                percentText.innerText = loveProgress + '%';
+
+                // Spawn floating hearts at touch position
+                createTouchHeart(e);
+
+                // Heart Scaling Effect
+                heartBtn.style.transform = `scale(${1 + loveProgress/150})`;
+
+                if (loveProgress === 100) {
+                    // Celebration Vibration Pattern
+                    if ("vibrate" in navigator) {
+                        navigator.vibrate([100, 50, 100, 50, 200, 100, 300]);
+                    }
+                    unlockBtn.innerText = "Unlock Final Message 🎉";
+                    unlockBtn.style.opacity = "1";
+                    unlockBtn.style.pointerEvents = "all";
+                    unlockBtn.style.boxShadow = "0 0 25px #ff1493";
+                    
+                    // Extra burst of hearts
+                    for(let i=0; i<20; i++) {
+                        setTimeout(() => hearts.push(new Heart()), i*40);
+                    }
+                }
+            }
+        }
+
+        function resetMeter() {
+            loveProgress = 0;
+            progressFill.style.width = '0%';
+            percentText.innerText = '0%';
+            unlockBtn.innerText = "Locked (Reach 100%)";
+            unlockBtn.style.opacity = "0.5";
+            unlockBtn.style.pointerEvents = "none";
+            heartBtn.style.transform = "scale(1)";
+        }
+
+        // Both touch and click listeners for 100% responsiveness
+        heartBtn.addEventListener('pointerdown', handleHeartTap);
+
+        function createTouchHeart(e) {
+            let x = e.clientX || (e.touches && e.touches[0].clientX) || window.innerWidth/2;
+            let y = e.clientY || (e.touches && e.touches[0].clientY) || window.innerHeight/2;
+
+            let p = document.createElement('div');
+            p.innerText = '💖';
+            p.style.position = 'fixed';
+            p.style.left = (x - 15) + 'px';
+            p.style.top = (y - 15) + 'px';
+            p.style.fontSize = '28px';
+            p.style.pointerEvents = 'none';
+            p.style.zIndex = '1000';
+            p.style.transition = 'all 0.7s cubic-bezier(0.25, 1, 0.5, 1)';
+            document.body.appendChild(p);
+
+            setTimeout(() => {
+                p.style.transform = `translate(${(Math.random() - 0.5) * 120}px, -120px) scale(1.6)`;
+                p.style.opacity = '0';
+            }, 10);
+
+            setTimeout(() => p.remove(), 700);
+        }
+
+        // --- 3. BACKGROUND HEART SHOWER CANVAS ---
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const hearts = [];
+        const heartSymbols = ['❤️', '💖', '💗', '💕', '✨', '🌸'];
+
+        class Heart {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 22 + 14;
+                this.speed = Math.random() * 2.2 + 1;
+                this.symbol = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                this.opacity = Math.random() * 0.7 + 0.3;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px serif`;
+                ctx.fillText(this.symbol, this.x, this.y);
+            }
+
+            update() {
+                this.y += this.speed;
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+        }
+
+        for (let i = 0; i < 35; i++) {
+            hearts.push(new Heart());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hearts.forEach(h => {
+                h.update();
+                h.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
